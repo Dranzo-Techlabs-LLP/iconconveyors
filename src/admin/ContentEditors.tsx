@@ -367,7 +367,7 @@ function FooterEditor({ content, onSaved }: EditorProps) {
   );
 }
 
-const editors: Record<string, (p: EditorProps) => React.ReactNode> = {
+const editors: Record<string, React.ComponentType<EditorProps>> = {
   hero: HeroEditor,
   stats: StatsEditor,
   about: AboutEditor,
@@ -391,6 +391,7 @@ export default function ContentEditor({
 }) {
   const Cmp = editors[section];
   if (!Cmp) return null;
-  // key forces a fresh draft when switching sections
-  return <div key={section}>{Cmp({ content, onSaved })}</div>;
+  // Render as a real component element with a key so each section mounts a
+  // fresh instance (and a fresh form draft) instead of sharing hook state.
+  return <Cmp key={section} content={content} onSaved={onSaved} />;
 }

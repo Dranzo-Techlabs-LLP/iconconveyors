@@ -25,9 +25,9 @@ export default function About() {
         >
           <div className="relative aspect-[5/6] w-full max-w-md mx-auto rounded-[28px] overflow-hidden shadow-[0_30px_70px_-25px_rgba(8,26,56,0.4)] border border-white/60">
             <img
-              src="/products/belt-conveyor.jpg"
-              alt="Icon Conveyors manufacturing floor"
-              className="w-full h-full object-cover scale-110"
+              src="/about-factory.jpg"
+              alt="Icon Conveyors factory — Coimbatore"
+              className="w-full h-full object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-brand-900/65 via-brand-900/10 to-transparent" />
             <div className="absolute bottom-4 inset-x-4 text-white">
