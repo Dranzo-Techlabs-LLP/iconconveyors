@@ -10,6 +10,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   dbEnabled,
+  initSchema,
+  getAdmin,
+  seedDefaultAdmin,
   readProductsDB,
   writeProductsDB,
   readContentDB,
@@ -117,16 +120,22 @@ function validateProduct(body, { partial = false } = {}) {
 }
 
 // ---------- auth ----------
-app.post("/api/login", (req, res) => {
+// Checks the admin_users DB table first (manageable via SQL/phpMyAdmin), then
+// falls back to the ICON_ADMIN_USER/PASS env vars or the built-in default.
+app.post("/api/login", wrap(async (req, res) => {
   const { userid, password } = req.body || {};
   const hash = crypto.createHash("sha256").update(String(password ?? "")).digest("hex");
-  if (userid !== ADMIN_USER || hash !== ADMIN_PASS_SHA256) {
-    return res.status(401).json({ error: "Invalid user ID or password" });
+  let ok = false;
+  if (dbEnabled) {
+    const row = await getAdmin(String(userid ?? ""));
+    if (row) ok = String(row.pass_sha256).toLowerCase() === hash;
   }
+  if (!ok) ok = userid === ADMIN_USER && hash === ADMIN_PASS_SHA256;
+  if (!ok) return res.status(401).json({ error: "Invalid user ID or password" });
   const token = crypto.randomBytes(32).toString("hex");
   tokens.set(token, Date.now() + TOKEN_TTL_MS);
   res.json({ token });
-});
+}));
 
 // Wrap an async route so storage/DB errors become a clean 500.
 const wrap = (fn) => (req, res) =>
@@ -236,10 +245,22 @@ app.post("/api/upload", auth, (req, res) => {
 // serve uploaded images directly too (useful if the vite server isn't fronting /products)
 app.use("/products", express.static(UPLOAD_DIR));
 
-app.listen(PORT, () => {
-  console.log(
-    `[admin-api] listening on http://localhost:${PORT} — storage: ${
-      dbEnabled ? `MySQL (${process.env.DB_NAME}@${process.env.DB_HOST})` : "JSON files"
-    }`
-  );
-});
+async function start() {
+  if (dbEnabled) {
+    try {
+      await initSchema();
+      const seeded = await seedDefaultAdmin(ADMIN_USER, ADMIN_PASS_SHA256);
+      if (seeded) console.log(`[admin-api] seeded default admin "${ADMIN_USER}"`);
+    } catch (e) {
+      console.error("[admin-api] DB init failed:", e.message);
+    }
+  }
+  app.listen(PORT, () => {
+    console.log(
+      `[admin-api] listening on http://localhost:${PORT} — storage: ${
+        dbEnabled ? `MySQL (${process.env.DB_NAME}@${process.env.DB_HOST})` : "JSON files"
+      }`
+    );
+  });
+}
+start();

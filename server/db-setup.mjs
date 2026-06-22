@@ -4,10 +4,12 @@ import "dotenv/config";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import crypto from "node:crypto";
 import {
   dbEnabled,
   getPool,
   initSchema,
+  seedDefaultAdmin,
   writeProductsDB,
   writeContentDB,
 } from "./db.mjs";
@@ -35,8 +37,14 @@ try {
   await writeProductsDB(products);
   console.log("Importing content…");
   await writeContentDB(content);
+  const adminUser = process.env.ICON_ADMIN_USER || "iconadmin";
+  const adminPass = process.env.ICON_ADMIN_PASS || "Icon@2026!Admin";
+  const adminHash = crypto.createHash("sha256").update(adminPass).digest("hex");
+  const seeded = await seedDefaultAdmin(adminUser, adminHash);
   console.log(
-    `✓ Done — ${products.length} products and ${Object.keys(content).length} content sections are now in MySQL.`
+    `✓ Done — ${products.length} products, ${Object.keys(content).length} content sections${
+      seeded ? `, and default admin "${adminUser}"` : " (admin table already had a user)"
+    } in MySQL.`
   );
   await getPool().end();
   process.exit(0);

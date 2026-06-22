@@ -40,6 +40,32 @@ export async function initSchema() {
     section  VARCHAR(40) PRIMARY KEY,
     data     JSON        NOT NULL
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`);
+  await p.query(`CREATE TABLE IF NOT EXISTS admin_users (
+    username    VARCHAR(80) PRIMARY KEY,
+    pass_sha256 CHAR(64)    NOT NULL
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`);
+}
+
+// Look up an admin login row (username + SHA-256 password hash).
+export async function getAdmin(username) {
+  const [rows] = await getPool().query(
+    "SELECT username, pass_sha256 FROM admin_users WHERE username = ?",
+    [username]
+  );
+  return rows[0] || null;
+}
+
+// Seed a default admin only if the table is empty (first deploy).
+export async function seedDefaultAdmin(username, passSha256) {
+  const [rows] = await getPool().query("SELECT COUNT(*) AS n FROM admin_users");
+  if (rows[0].n === 0) {
+    await getPool().query(
+      "INSERT INTO admin_users (username, pass_sha256) VALUES (?, ?)",
+      [username, passSha256]
+    );
+    return true;
+  }
+  return false;
 }
 
 function parseJson(v) {
