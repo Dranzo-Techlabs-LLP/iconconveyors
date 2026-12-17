@@ -8,14 +8,18 @@ import {
   Star,
   ImagePlus,
   ArrowUpRight,
+  Inbox,
+  Clock,
+  CircleCheck,
 } from "lucide-react";
 import { api } from "./api";
+import type { Enquiry } from "./Enquiries";
 import type { Product } from "../data/products";
 import type { SiteContent } from "../data/content";
 
 type Metric = {
   label: string;
-  value: number;
+  value: number | string;
   color: string;
   Icon: typeof Package;
 };
@@ -34,6 +38,20 @@ export default function Dashboard({
       .catch(() => {});
   }, []);
 
+  const [orders, setOrders] = useState<Enquiry[] | null>(null);
+  useEffect(() => {
+    api<Enquiry[]>("/api/enquiries")
+      .then(setOrders)
+      .catch(() => {});
+  }, []);
+  const withStatus = (s: Enquiry["status"]) => (orders ? orders.filter((o) => o.status === s).length : "–");
+
+  const orderMetrics: Metric[] = [
+    { label: "New enquiries", value: withStatus("new"), color: "bg-brand-600", Icon: Inbox },
+    { label: "Orders pending", value: withStatus("pending"), color: "bg-amber-500", Icon: Clock },
+    { label: "Orders completed", value: withStatus("completed"), color: "bg-emerald-600", Icon: CircleCheck },
+  ];
+
   const withVideo = products.filter((p) => p.video).length;
   const withoutImage = products.filter((p) => !p.img).length;
   const categories = new Set(products.map((p) => p.category)).size;
@@ -49,6 +67,7 @@ export default function Dashboard({
   ];
 
   const shortcuts = [
+    { label: "Enquiries and orders", section: "enquiries" },
     { label: "Add / edit products", section: "products" },
     { label: "Edit hero headline", section: "hero" },
     { label: "Update contact details", section: "contact" },
@@ -64,7 +83,25 @@ export default function Dashboard({
         Overview of your website content. Everything here is editable.
       </p>
 
-      <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="mt-6 grid gap-4 sm:grid-cols-3">
+        {orderMetrics.map((m) => (
+          <button
+            key={m.label}
+            onClick={() => onNavigate("enquiries")}
+            className="flex items-center gap-4 rounded-2xl border border-brand-100 bg-white p-4 text-left shadow-soft hover:border-brand-300"
+          >
+            <span className={`${m.color} grid size-12 shrink-0 place-items-center rounded-xl`}>
+              <m.Icon className="size-6 text-white" />
+            </span>
+            <span>
+              <span className="block font-display text-3xl font-bold tabular-nums text-brand-900">{m.value}</span>
+              <span className="block text-sm font-medium text-brand-700/70">{m.label}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-4">
         {metrics.map((m) => (
           <div
             key={m.label}

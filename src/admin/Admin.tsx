@@ -12,6 +12,7 @@ import {
   Quote,
   Phone,
   MapPin,
+  Inbox,
   LogOut,
   Menu,
   X,
@@ -21,11 +22,13 @@ import { fetchContent, defaultContent, type SiteContent } from "../data/content"
 import Dashboard from "./Dashboard";
 import ProductsManager from "./ProductsManager";
 import ContentEditor from "./ContentEditors";
+import Enquiries from "./Enquiries";
 
 type NavItem = { key: string; label: string; Icon: typeof Gauge; group: string };
 
 const NAV: NavItem[] = [
   { key: "dashboard", label: "Dashboard", Icon: Gauge, group: "Overview" },
+  { key: "enquiries", label: "Enquiries & Orders", Icon: Inbox, group: "Overview" },
   { key: "products", label: "Products", Icon: Package, group: "Catalogue" },
   { key: "hero", label: "Hero", Icon: Sparkles, group: "Website Content" },
   { key: "stats", label: "Stats / Counters", Icon: Award, group: "Website Content" },
@@ -178,8 +181,9 @@ function Shell({ onLogout }: { onLogout: () => void }) {
 
         <main className="p-5 md:p-8">
           {active === "dashboard" && <Dashboard content={content} onNavigate={go} />}
+          {active === "enquiries" && <Enquiries />}
           {active === "products" && <ProductsManager />}
-          {active !== "dashboard" && active !== "products" && (
+          {!["dashboard", "enquiries", "products"].includes(active) && (
             <ContentEditor section={active} content={content} onSaved={setContent} />
           )}
         </main>

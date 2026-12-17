@@ -3,6 +3,8 @@ export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
+      // a phone held sideways: wide, but hardly any height
+      screens: { short: { raw: "(max-height: 540px) and (max-width: 1023px) and (orientation: landscape)" } },
       colors: {
         brand: {
           50: "#eef3fb",
@@ -22,41 +24,24 @@ export default {
           500: "#f59e0b",
           600: "#d97706",
         },
+        // Painted-steel greys for surfaces and rules
+        steel: {
+          50: "#f4f7f9",
+          100: "#e8edf2",
+          200: "#d5dde5",
+          300: "#b9c5d1",
+          500: "#62758a",
+          700: "#3c4c5e",
+        },
+        belt: { 500: "#157a4c", 700: "#0d5635" },
       },
       fontFamily: {
-        display: ["'Space Grotesk'", "system-ui", "sans-serif"],
-        sans: ["Inter", "system-ui", "sans-serif"],
-      },
-      backgroundImage: {
-        "grid-light":
-          "linear-gradient(rgba(8,26,56,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(8,26,56,0.06) 1px, transparent 1px)",
-        "radial-fade":
-          "radial-gradient(60% 60% at 50% 0%, rgba(31,78,148,0.18) 0%, rgba(255,255,255,0) 70%)",
-        "hero-mesh":
-          "radial-gradient(60rem 30rem at 10% -10%, rgba(31,78,148,0.35), transparent 60%), radial-gradient(50rem 30rem at 90% 10%, rgba(245,158,11,0.25), transparent 60%), radial-gradient(40rem 30rem at 50% 100%, rgba(8,26,56,0.5), transparent 60%)",
+        display: ["'Archivo Variable'", "system-ui", "sans-serif"],
+        sans: ["'Archivo Variable'", "system-ui", "sans-serif"],
       },
       boxShadow: {
         glow: "0 0 0 1px rgba(31,78,148,0.15), 0 20px 50px -20px rgba(31,78,148,0.45)",
         soft: "0 10px 40px -15px rgba(8,26,56,0.25)",
-      },
-      keyframes: {
-        float: {
-          "0%,100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-12px)" },
-        },
-        beltMove: {
-          "0%": { backgroundPosition: "0 0" },
-          "100%": { backgroundPosition: "60px 0" },
-        },
-        shine: {
-          "0%": { transform: "translateX(-150%) skewX(-20deg)" },
-          "100%": { transform: "translateX(250%) skewX(-20deg)" },
-        },
-      },
-      animation: {
-        float: "float 6s ease-in-out infinite",
-        belt: "beltMove 1.2s linear infinite",
-        shine: "shine 2.4s ease-in-out infinite",
       },
     },
   },

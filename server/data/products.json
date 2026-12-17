@@ -1,11 +1,15 @@
 [
   {
     "id": "double-head-bagging-machine",
-    "title": "Double Head Bagging Machine",
-    "desc": "High-speed dual-head system for accurate weighing, simultaneous bag filling and higher productivity.",
+    "title": "Pouch Packing Machine",
+    "desc": "High-speed pouch packaging solution, Accurate filling and secure sealing, Reliable, hygienic, and efficient operation.",
     "img": "/products/double-head-bagging.jpg",
     "category": "Packaging",
-    "tag": "High Speed"
+    "tag": "High Speed",
+    "images": [
+      "/products/double-head-bagging.jpg"
+    ],
+    "video": "https://youtu.be/dmWc_bNGCIc?si=lORJvEQlAuIGTfNy"
   },
   {
     "id": "gross-weigher-machine",
@@ -20,109 +24,161 @@
     "desc": "Lightweight modular aluminium profile frame for smooth, efficient material handling and quick customisation.",
     "img": "/products/aluminium-belt.jpg",
     "category": "Belt",
-    "tag": "Modular"
+    "tag": "Modular",
+    "images": [
+      "/products/aluminium-belt.jpg",
+      "/products/aluminium-belt-conveyor.jpeg"
+    ],
+    "video": "https://youtu.be/6GsqtMVJalE?si=Psx78jcuGROLkp0F"
   },
   {
     "id": "cleated-belt-conveyor",
     "title": "Cleated Belt Conveyor",
-    "desc": "Raised cleats on the belt move materials up steep inclines without sliding or spillage.",
+    "desc": "Designed for safe and efficient inclined material conveying.\nCleats prevent product rollback during transportation.\nIdeal for bulk materials, bags, cartons, and packaged products.",
     "img": "/products/cleated-belt.jpg",
     "category": "Belt",
-    "tag": "Incline",
-    "video": "https://youtu.be/1y48s9SY_Rs"
+    "tag": "Cleated",
+    "video": "https://youtu.be/1y48s9SY_Rs",
+    "images": [
+      "/products/cleated-belt.jpg"
+    ]
   },
   {
     "id": "side-wall-cleated-conveyor",
     "title": "Side Wall Cleated Conveyor",
-    "desc": "Flexible sidewalls plus cleats deliver spillage-free handling of bulk material at steep or vertical angles.",
+    "desc": "Designed for steep-angle conveying with maximum material retention.\nSidewalls and cleats prevent spillage and product rollback.\nIdeal for efficient handling of bulk materials in limited spaces.",
     "img": "/products/sidewall-cleated.jpg",
     "category": "Belt",
-    "tag": "Vertical"
+    "tag": "Vertical",
+    "images": [
+      "/products/sidewall-cleated.jpg"
+    ],
+    "video": "https://youtu.be/QzcdFSnwGrc?si=dmXKQkEbj44C49sf"
   },
   {
     "id": "modular-belt-conveyor",
-    "title": "Modular Belt Conveyor",
-    "desc": "Exceptional flexibility for hygienic food, pharma and manufacturing lines — modular plastic belt with easy section replacement.",
+    "title": "Printing Belt Conveyor",
+    "desc": "Designed for smooth and stable product movement during printing.\nEnsures accurate positioning for high-quality print application.\nIdeal for continuous, efficient, and reliable production lines.",
     "img": "/products/modular-belt.jpg",
     "category": "Belt",
-    "tag": "Food Grade"
+    "tag": "Food Grade",
+    "images": [
+      "/products/modular-belt.jpg"
+    ],
+    "video": "https://youtube.com/shorts/UCKf2h44moU?si=b-6Ka6u1cv_MeGku"
   },
   {
     "id": "inclined-belt-conveyor",
     "title": "Inclined Belt Conveyor",
-    "desc": "Sidewalls and cleats for secure, efficient transport of bulk material at steep angles without spillage.",
+    "desc": "Designed for efficient material transfer between different elevations.\nEnsures smooth, safe, and continuous product movement.\nIdeal for warehouses, manufacturing, packaging, and processing industries.",
     "img": "/products/inclined-belt.jpg",
     "category": "Belt",
-    "video": "https://youtu.be/maaUjHvdSTo"
+    "video": "https://youtu.be/maaUjHvdSTo",
+    "images": [
+      "/products/inclined-belt.jpg"
+    ]
   },
   {
     "id": "ss-belt-conveyor",
-    "title": "SS Belt Conveyor",
-    "desc": "Stainless-steel frame and belt — hygienic, corrosion-resistant, ideal for food, pharma and cleanroom applications.",
+    "title": "UV Disinfection Conveyor",
+    "desc": "Designed to disinfect products using UV-C light during conveying.\nReduces surface microorganisms without the use of chemicals.\nIdeal for food, pharmaceutical, and packaging industries.",
     "img": "/products/ss-belt.jpg",
-    "category": "Belt",
-    "tag": "SS 304/316"
+    "category": "Specialty",
+    "images": [
+      "/products/ss-belt.jpg"
+    ],
+    "tag": "Hygienic",
+    "video": "https://youtu.be/-ixmukc9hYo?si=yIeROTGGep5ZesAa"
   },
   {
     "id": "screw-conveyor",
-    "title": "Screw Conveyor",
-    "desc": "Helical design for efficient, enclosed transport of bulk material in horizontal, inclined or vertical layouts.",
+    "title": "Pipe Screw Conveyor",
+    "desc": "Enclosed conveying system for safe and dust-free material transfer.\nUses rotating screw inside a pipe for smooth movement of bulk materials.\nIdeal for powders, grains, cement, and industrial bulk handling.",
     "img": "/products/screw-conveyor.png",
     "category": "Screw",
-    "video": "https://youtu.be/aQP6mVzEKuE"
+    "images": [
+      "/products/screw-conveyor.png"
+    ],
+    "tag": "Dustproof",
+    "video": "https://youtu.be/fRH2_XI6wcg?si=dsdszGPVo4Bx3TDV"
   },
   {
     "id": "inclined-screw-conveyor",
     "title": "Inclined Screw Conveyor",
     "desc": "Enclosed helical transport of bulk material at upward angles — sealed against dust and spillage.",
     "img": "/products/inclined-screw.jpg",
-    "category": "Screw"
+    "category": "Screw",
+    "images": [
+      "/products/inclined-screw.jpg"
+    ],
+    "video": "https://youtu.be/aQP6mVzEKuE"
   },
   {
     "id": "u-trough-screw-conveyor",
     "title": "U-Trough Screw Conveyor",
     "desc": "Robust U-trough construction for smooth, efficient handling of bulk material in horizontal or slight incline.",
     "img": "/products/u-trough-screw.jpg",
-    "category": "Screw"
+    "category": "Screw",
+    "images": [
+      "/products/u-trough-screw.jpg"
+    ]
   },
   {
     "id": "pipe-type-screw-conveyor",
-    "title": "Pipe Type Screw Conveyor",
-    "desc": "Sealed tubular design for safe, dust-free, efficient transport — horizontal, inclined or vertical.",
+    "title": "Twin Screw Conveyor",
+    "desc": "Sealed tubular design for safe, efficient transport — horizontal, inclined or vertical.",
     "img": "/products/pipe-screw.jpg",
     "category": "Screw",
-    "tag": "Dust-Free"
+    "images": [
+      "/products/pipe-screw.jpg"
+    ],
+    "video": "https://youtu.be/wqOJqNubYQU?si=WxxXWfz-8ajmINI6"
   },
   {
     "id": "gravity-roller-conveyor",
-    "title": "Gravity Roller Conveyor",
+    "title": "Motorized Flexible Roller Conveyor",
     "desc": "Simple, cost-effective free-rolling design for smooth manual movement of goods in horizontal or inclined setups.",
     "img": "/products/gravity-roller.jpg",
-    "category": "Roller"
+    "category": "Roller",
+    "images": [
+      "/products/gravity-roller.jpg"
+    ],
+    "video": "https://youtu.be/5fimafixrSU?si=iDcxxCMbasaGCdF3"
   },
   {
     "id": "motorized-roller-conveyor",
-    "title": "Motorized Roller Conveyor",
+    "title": "Motorized Flexible Roller Conveyor",
     "desc": "Powered rollers for efficient, automated and controlled movement of goods — reliable material handling.",
     "img": "/products/motorized-roller.jpg",
     "category": "Roller",
-    "tag": "Powered"
+    "tag": "Powered",
+    "images": [
+      "/products/motorized-roller.jpg"
+    ],
+    "video": "https://youtu.be/nW4H11umqnU?si=2NaJPtRR7DLF9s2i"
   },
   {
     "id": "flexible-roller-conveyor",
-    "title": "Flexible Roller Conveyor",
+    "title": "Telescopic Conveyor",
     "desc": "Extendable, bendable design moves goods around dynamic spaces and adaptable workflows.",
     "img": "/products/flexible-roller.jpg",
     "category": "Roller",
     "tag": "Extendable",
-    "video": "https://youtu.be/GC18ZJyfZN0"
+    "video": "https://youtu.be/d41FLmyffMw?si=z74tqdolOZEO3oqO",
+    "images": [
+      "/products/flexible-roller.jpg"
+    ]
   },
   {
     "id": "drag-chain-conveyor",
     "title": "Drag Chain Conveyor",
     "desc": "Rugged design uses heavy-duty chains for reliable handling of bulk material in horizontal or inclined runs.",
     "img": "/products/drag-chain.jpg",
-    "category": "Chain"
+    "category": "Chain",
+    "images": [
+      "/products/drag-chain.jpg"
+    ],
+    "video": "https://youtu.be/3RMjkle9kjg?si=f7GAyiQO1hihZHIK"
   },
   {
     "id": "ss-slat-chain-conveyor",
@@ -135,19 +191,27 @@
   },
   {
     "id": "vertical-continuous-chain-conveyor",
-    "title": "Vertical Continuous Chain Conveyor",
-    "desc": "Robust vertical continuous chain conveyor for space-saving, reliable vertical movement in continuous operations.",
+    "title": "LPG Cylinder Loading Conveyor",
+    "desc": "Designed for safe and efficient loading/unloading of LPG cylinders.\nEnsures smooth handling with minimal manual effort and high safety standards.\nBuilt for heavy-duty industrial use with reliable performance.",
     "img": "/products/vertical-chain.jpg",
     "category": "Chain",
-    "tag": "Space-Saving"
+    "images": [
+      "/products/vertical-chain.jpg"
+    ],
+    "video": "https://youtu.be/0J5UR5SqDfU?si=DwS18jj4bwX9NBzZ",
+    "tag": "Smooth"
   },
   {
     "id": "ms-slat-chain-conveyor",
-    "title": "MS Slat Chain Conveyor",
-    "desc": "Sturdy mild-steel slat chain for durable, efficient and smooth transport of heavy industrial loads.",
+    "title": "MS Chain Conveyor",
+    "desc": "Designed for heavy-duty material handling using mild steel chain system.\nEnsures smooth and continuous movement of bulk or unit loads.\nIdeal for industrial production lines and assembly operations.",
     "img": "/products/ms-slat-chain.jpg",
     "category": "Chain",
-    "video": "https://youtu.be/U40q8TWQ-4Y"
+    "video": "https://youtu.be/U40q8TWQ-4Y",
+    "images": [
+      "/products/ms-slat-chain.jpg"
+    ],
+    "tag": "Continuous"
   },
   {
     "id": "truck-loading-conveyor",
@@ -160,10 +224,14 @@
   },
   {
     "id": "bag-stacker-conveyor",
-    "title": "Bag Stacker Conveyor",
-    "desc": "Movable, height-adjustable conveyor for efficient stacking and handling of bags at varying heights.",
+    "title": "Bricks Loading Conveyor",
+    "desc": "Designed for fast and safe loading of bricks in construction and manufacturing sites.\nEnsures continuous movement with minimal manual handling effort.\nBuilt for heavy-duty operation with high load capacity and durability.",
     "img": "/products/bag-stacker.jpg",
-    "category": "Loading"
+    "category": "Loading",
+    "images": [
+      "/products/bag-stacker.jpg"
+    ],
+    "tag": "High-capacity"
   },
   {
     "id": "ribbon-mixing-blender",
@@ -175,17 +243,26 @@
   },
   {
     "id": "assembly-line-conveyor",
-    "title": "Assembly Line Conveyor",
-    "desc": "Smooth product flow that boosts efficiency and productivity across manufacturing assembly processes.",
+    "title": "Trough belt Conveyor",
+    "desc": "Designed for bulk material handling using a trough-shaped belt arrangement.\nEnsures stable carrying with reduced spillage during transport.\nWidely used in mining, agriculture, cement, and industrial applications.",
     "img": "/products/assembly-line.jpg",
-    "category": "Specialty"
+    "category": "Specialty",
+    "images": [
+      "/products/assembly-line.jpg"
+    ],
+    "tag": "Stable",
+    "video": "https://youtu.be/4gJR3aVPMXc?si=q66v-f1psOE2Vxul"
   },
   {
     "id": "90-curve-conveyor",
-    "title": "90° Curve Conveyor",
+    "title": "Radius belt conveyor",
     "desc": "Space-saving curve design for smooth, efficient product transfer around corners in material handling systems.",
     "img": "/products/90-curve.jpg",
-    "category": "Specialty"
+    "category": "Specialty",
+    "images": [
+      "/products/90-curve.jpg"
+    ],
+    "video": "https://youtu.be/bLBhdkoJjJs?si=0zgzTiqOi-ttoxfO  https://youtu.be/pHwp7aoPQF8?si=j8pWFHIVU6B78Jy7"
   },
   {
     "id": "z-type-conveyor",
@@ -202,7 +279,11 @@
     "desc": "Vertical bucket design for efficient lifting and continuous transport of grains, powders and granules.",
     "img": "/products/bucket-elevator.png",
     "category": "Loading",
-    "tag": "Vertical Lift"
+    "tag": "Vertical Lift",
+    "images": [
+      "/products/bucket-elevator.png"
+    ],
+    "video": "https://youtu.be/4mJN7FZXdlA?si=oJcsrLG_WHCeK37q"
   },
   {
     "id": "automatic-segregation-conveyor",
@@ -230,10 +311,181 @@
   },
   {
     "id": "triple-head-bagging-machine",
-    "title": "Triple Head Bagging Machine",
-    "desc": "High-speed triple-head design for fast, accurate, simultaneous filling of multiple bags in bulk packaging.",
+    "title": "Automated Bag Filling Machine",
+    "desc": "Designed for accurate and high-speed filling of bags with various materials.\nEnsures consistent weight, reduced wastage, and improved productivity.\nWidely used in packaging industries for powders, granules, and bulk materials.",
     "img": "/products/triple-head-bagging.jpg",
     "category": "Packaging",
-    "tag": "Max Throughput"
+    "tag": "Automatic",
+    "images": [
+      "/products/triple-head-bagging.jpg"
+    ],
+    "video": "https://youtu.be/9XJBgJZNf6c?si=fq9X6bpvFshvMoQ2"
+  },
+  {
+    "id": "pop-up-conveyor",
+    "title": "Pallet Transfer conveyor",
+    "desc": "Designed for transferring products between intersecting conveyor lines.\nUses pop-up rollers or wheels for smooth and controlled diversion.\nIdeal for sorting, merging, and automated material handling systems.",
+    "category": "Specialty",
+    "images": [
+      "/products/whatsapp-image-2026-07-03-at-12-36-38-pm-jpeg.jpeg"
+    ],
+    "img": "/products/whatsapp-image-2026-07-03-at-12-36-38-pm-jpeg.jpeg",
+    "tag": "Efficient",
+    "video": "https://youtu.be/PnNKIMLAkYo?si=V3gLodvBgxWzF9QU"
+  },
+  {
+    "id": "heating-tunnel-conveyor",
+    "title": "HEATING TUNNEL CONVEYOR",
+    "desc": "Automated conveying system designed to transport products through a controlled heated chamber for processes such as drying, curing, preheating, shrinking, baking, or heat treatment. It ensures uniform temperature distribution, consistent product quality, and continuous operation while minimizing manual handling.",
+    "category": "Specialty",
+    "images": [
+      "/products/heating-tunnel.jpeg",
+      "/products/heating-tunnel-conveyor.jpeg"
+    ],
+    "img": "/products/heating-tunnel.jpeg",
+    "tag": "high production efficiency",
+    "video": "https://youtu.be/XIz3NTW0mcE?si=OxNRNb5E8U2cVNzw"
+  },
+  {
+    "id": "chain-conveyor",
+    "title": "CHAIN CONVEYOR",
+    "desc": "A Chain Conveyor is a robust material handling system designed to transport heavy, bulky, or palletized loads using one or more continuous chains. It is ideal for continuous and reliable movement of products in demanding industrial environments.",
+    "category": "Chain",
+    "images": [
+      "/products/chain-conveyor.jpeg"
+    ],
+    "img": "/products/chain-conveyor.jpeg",
+    "tag": "Heavy-duty construction",
+    "video": "https://youtu.be/6WAeY1JpA5I?si=Dms3MdtFOQiRtAsa"
+  },
+  {
+    "id": "inspection-conveyor",
+    "title": "INSPECTION CONVEYOR",
+    "desc": "An Inspection Conveyor is designed to provide a stable and continuous platform for visual inspection, sorting, quality checking, and manual processing of products during production. It enhances inspection accuracy, improves productivity, and reduces handling time.",
+    "category": "Belt",
+    "images": [
+      "/products/inspection-conveyor-2.jpeg"
+    ],
+    "img": "/products/inspection-conveyor-2.jpeg",
+    "tag": "Easy integration",
+    "video": "https://youtu.be/K9UVYK3zf9M?si=KdyOnczqbfuP7lfw"
+  },
+  {
+    "id": "spril-conveyor",
+    "title": "SPRIAL CONVEYOR",
+    "desc": "A Spiral Conveyor is a space-saving vertical conveying system designed to transport products between different floor levels while minimizing the installation footprint. It provides smooth, continuous movement for cartons, boxes, trays, bottles, and packaged products.",
+    "category": "Specialty",
+    "images": [
+      "/products/spril-conveyor.jpeg"
+    ],
+    "img": "/products/spril-conveyor.jpeg",
+    "tag": "Compact design"
+  },
+  {
+    "id": "butterfly-loading-conveyor",
+    "title": "DOUBLE STAGE LOADING CONVEYOR",
+    "desc": "A flexible material handling conveyor designed for efficient loading and unloading of materials with adjustable positioning. Suitable for truck loading, bag handling, warehouse, packaging, and various industrial applications.",
+    "category": "Specialty",
+    "images": [
+      "/products/butterfly-loading-conveyor.jpeg"
+    ],
+    "img": "/products/butterfly-loading-conveyor.jpeg",
+    "video": "https://youtu.be/SFKslW5W7uA?si=kSNf_7a04y0NBOtA"
+  },
+  {
+    "id": "gravity-roller-conveyor-2",
+    "title": "GRAVITY ROLLER CONVEYOR",
+    "desc": "A gravity roller conveyor is a material handling system used to move cartons, boxes, bags, and other products manually or by gravity. It consists of free-rotating rollers mounted on a sturdy frame, providing smooth, low-maintenance, and economical material movement.",
+    "category": "Roller",
+    "images": [
+      "/products/gravity-roller-conveyor.jpeg"
+    ],
+    "img": "/products/gravity-roller-conveyor.jpeg",
+    "tag": "free-rotating rollers mounted",
+    "video": "https://youtu.be/beBqJ_ueaSc?si=keBofR1g306Fl3y1"
+  },
+  {
+    "id": "belt-conveyor",
+    "title": "BELT CONVEYOR",
+    "desc": "A belt conveyor is a continuous material handling system used to transport bulk materials, boxes, bags, and other products efficiently from one point to another. It consists of a durable conveyor belt supported by rollers and driven by a geared motor, providing smooth, reliable, and controlled material movement.",
+    "category": "Belt",
+    "images": [
+      "/products/belt-conveyor.jpeg"
+    ],
+    "img": "/products/belt-conveyor.jpeg",
+    "tag": "controlled material movement",
+    "video": "https://youtu.be/4m9WNqdPBzk?si=AX_xaTYz3Dpi9Pfp"
+  },
+  {
+    "id": "cheyron-rubber-belt-conveyor",
+    "title": "CHEYRON RUBBER BELT CONVEYOR",
+    "desc": "Chevron Rubber Belt Conveyor is designed for efficient transportation of bulk materials on inclined and steep conveying applications. It uses a durable chevron-patterned rubber belt that provides excellent grip and prevents material rollback. Suitable for coal, sand, aggregates, grains, fertilizers, and other bulk materials, ensuring smooth and reliable operation",
+    "category": "Belt",
+    "images": [
+      "/products/cheyron-rubber-belt-conveyor.jpeg"
+    ],
+    "img": "/products/cheyron-rubber-belt-conveyor.jpeg",
+    "tag": "durable",
+    "video": "https://youtu.be/xvBrNYfGZ2Q?si=Vtt5I8BhKG7lmJg7"
+  },
+  {
+    "id": "chevron-pvc-belt-conveyor",
+    "title": "CHEVRON PVC BELT CONVEYOR",
+    "desc": "Chevron PVC Belt Conveyor is designed for efficient transportation of boxes, bags, cartons, and bulk materials, particularly on inclined applications. It features a durable PVC chevron-patterned belt that provides excellent grip and prevents material slipping or rollback. The conveyor offers smooth, reliable, and low-maintenance material handling for various industrial applications.",
+    "category": "Belt",
+    "images": [
+      "/products/chevron-pvc-belt-conveyor.jpeg"
+    ],
+    "img": "/products/chevron-pvc-belt-conveyor.jpeg",
+    "tag": "excellent grip",
+    "video": "https://youtu.be/LRIkwTeNRK8?si=ROFG4BCJvgW1sAqF"
+  },
+  {
+    "id": "apron-chain-conveyor",
+    "title": "APRON CHAIN CONVEYOR",
+    "desc": "Apron Chain Conveyor is a heavy-duty conveying system designed for handling bulk and heavy materials. It consists of robust metal aprons mounted on chains, providing reliable and continuous material transportation with high load-carrying capacity. It is suitable for applications involving coal, aggregates, clinker, scrap, and other heavy materials.",
+    "category": "Chain",
+    "images": [
+      "/products/apron-chain-conveyor.jpeg"
+    ],
+    "img": "/products/apron-chain-conveyor.jpeg",
+    "tag": "heavy-duty conveying system",
+    "video": "https://youtu.be/T4TK6WA_xJM?si=hqJWp-rapOV1GYAg"
+  },
+  {
+    "id": "wire-mesh-conveyor",
+    "title": "WIRE MESH CONVEYOR",
+    "desc": "Wire Mesh Conveyor is designed for continuous and efficient transportation of products and materials in industrial applications. The open-mesh belt provides excellent airflow, drainage, and heat resistance, making it suitable for drying, cooling, washing, baking, and heat-treatment applications.",
+    "category": "Specialty",
+    "images": [
+      "/products/wire-mesh-conveyor.jpeg"
+    ],
+    "img": "/products/wire-mesh-conveyor.jpeg",
+    "tag": "excellent airflow",
+    "video": "https://youtu.be/5Qed7jZvfDw?si=0jdgWV90SS52Ra_Z"
+  },
+  {
+    "id": "accumulation-conveyor",
+    "title": "ACCUMULATION CONVEYOR",
+    "desc": "Accumulation Conveyor is designed for temporary storage and controlled accumulation of products during material handling operations. It enables smooth product flow, reduces congestion, and improves efficiency in automated production and packaging lines.",
+    "category": "Specialty",
+    "images": [
+      "/products/accumulation-conveyor.jpeg"
+    ],
+    "img": "/products/accumulation-conveyor.jpeg",
+    "tag": "reduces congestion",
+    "video": "https://youtu.be/DEXyz5DcRXc?si=dohW3rt_kBgM644h"
+  },
+  {
+    "id": "conveyor-with-weighing-system",
+    "title": "CONVEYOR WITH WEIGHING SYSTEM",
+    "desc": "Conveyor with Weighing System is designed to transport and accurately weigh materials or products during continuous conveying operations. It integrates a weighing mechanism with the conveyor for real-time weight monitoring, measurement, and controlled material handling.",
+    "category": "Specialty",
+    "images": [
+      "/products/conveyor-with-weighing-system.jpeg"
+    ],
+    "img": "/products/conveyor-with-weighing-system.jpeg",
+    "tag": "weight monitoring",
+    "video": "https://youtu.be/gvCrwn5rxSo?si=NSzvZkwAC3_eQsSi"
   }
 ]

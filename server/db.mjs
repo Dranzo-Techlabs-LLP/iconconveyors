@@ -5,7 +5,8 @@ import mysql from "mysql2/promise";
 
 const { DB_HOST, DB_PORT, DB_USER, DB_PASS, DB_NAME } = process.env;
 
-export const dbEnabled = Boolean(DB_HOST && DB_USER && DB_NAME);
+// `--json` runs on the local JSON files even when .env names a database.
+export const dbEnabled = !process.argv.includes("--json") && Boolean(DB_HOST && DB_USER && DB_NAME);
 
 let pool;
 export function getPool() {

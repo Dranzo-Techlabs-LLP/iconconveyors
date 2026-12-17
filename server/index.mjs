@@ -18,12 +18,24 @@ import {
   readContentDB,
   writeContentDB,
 } from "./db.mjs";
+import {
+  STATUSES,
+  addEnquiry,
+  allowEnquiry,
+  cleanEnquiry,
+  listEnquiries,
+  removeEnquiry,
+  updateEnquiry,
+} from "./enquiries.mjs";
+import { renderPage, sitemap } from "./seo.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_FILE = path.join(__dirname, "data", "products.json");
 const CONTENT_FILE = path.join(__dirname, "data", "content.json");
 const UPLOAD_DIR = path.join(__dirname, "..", "public", "products");
-const PORT = process.env.ADMIN_API_PORT || 5174;
+// `--dev`: Vite is in front. Ignore PORT (it belongs to Vite) and any old build.
+const DEV = process.argv.includes("--dev");
+const PORT = (!DEV && process.env.PORT) || process.env.ADMIN_API_PORT || 5174;
 
 // Credentials: override with env ICON_ADMIN_USER / ICON_ADMIN_PASS if desired.
 const ADMIN_USER = process.env.ICON_ADMIN_USER || "iconadmin";
@@ -78,6 +90,12 @@ function auth(req, res, next) {
   if (!exp || exp < Date.now()) return res.status(401).json({ error: "Unauthorized" });
   next();
 }
+// Wrap an async route so storage/DB errors become a clean 500 instead of a crash.
+const wrap = (fn) => (req, res) =>
+  Promise.resolve(fn(req, res)).catch((e) => {
+    console.error("[api error]", e);
+    if (!res.headersSent) res.status(500).json({ error: "Server error: " + e.message });
+  });
 const CATEGORIES = ["Belt", "Screw", "Roller", "Chain", "Loading", "Packaging", "Specialty"];
 function validateProduct(body, { partial = false } = {}) {
   const errors = [];
@@ -136,13 +154,6 @@ app.post("/api/login", wrap(async (req, res) => {
   tokens.set(token, Date.now() + TOKEN_TTL_MS);
   res.json({ token });
 }));
-
-// Wrap an async route so storage/DB errors become a clean 500.
-const wrap = (fn) => (req, res) =>
-  Promise.resolve(fn(req, res)).catch((e) => {
-    console.error("[api error]", e);
-    if (!res.headersSent) res.status(500).json({ error: "Server error: " + e.message });
-  });
 
 // ---------- site content ----------
 app.get("/api/content", wrap(async (_req, res) => {
@@ -210,6 +221,42 @@ app.put("/api/products-order", auth, wrap(async (req, res) => {
   res.json(next);
 }));
 
+// ---------- enquiries and orders ----------
+app.post("/api/enquiries", wrap(async (req, res) => {
+  // Hidden field that only bots fill in. Answer as if it worked, and store nothing.
+  if (req.body?.website) return res.json({ ok: true });
+  const { errors, out } = cleanEnquiry(req.body);
+  if (errors.length) return res.status(400).json({ error: errors.join(" ") });
+  if (!allowEnquiry(req))
+    return res.status(429).json({ error: "Too many enquiries were sent in a short time. Please wait ten minutes or call us." });
+  await addEnquiry(out, { source: "website" });
+  res.status(201).json({ ok: true });
+}));
+
+app.get("/api/enquiries", auth, wrap(async (_req, res) => {
+  res.json(await listEnquiries());
+}));
+
+app.post("/api/enquiries/manual", auth, wrap(async (req, res) => {
+  const { errors, out } = cleanEnquiry(req.body, { manual: true });
+  if (errors.length) return res.status(400).json({ error: errors.join(" ") });
+  const status = STATUSES.includes(req.body.status) ? req.body.status : "pending";
+  res.status(201).json(await addEnquiry(out, { source: "manual", status }));
+}));
+
+app.patch("/api/enquiries/:id", auth, wrap(async (req, res) => {
+  const { status, note } = req.body || {};
+  if (status !== undefined && !STATUSES.includes(status)) return res.status(400).json({ error: "Unknown status" });
+  const patch = { status, note: note === undefined ? undefined : String(note).slice(0, 1000) };
+  if (!(await updateEnquiry(req.params.id, patch))) return res.status(404).json({ error: "Entry not found" });
+  res.json({ ok: true });
+}));
+
+app.delete("/api/enquiries/:id", auth, wrap(async (req, res) => {
+  if (!(await removeEnquiry(req.params.id))) return res.status(404).json({ error: "Entry not found" });
+  res.json({ ok: true });
+}));
+
 // ---------- image upload ----------
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => {
@@ -244,6 +291,31 @@ app.post("/api/upload", auth, (req, res) => {
 
 // serve uploaded images directly too (useful if the vite server isn't fronting /products)
 app.use("/products", express.static(UPLOAD_DIR));
+
+// ---------- production: serve the built front-end (single-process deploy) ----------
+// When a Vite build exists at ../dist, this Node process serves the whole site
+// (pages + /api) so it can run standalone behind Cloudflare/Nginx. In local dev
+// there is no dist/ and Vite serves the front-end instead.
+const DIST_DIR = path.join(__dirname, "..", "dist");
+if (!DEV && fs.existsSync(DIST_DIR)) {
+  app.get("/sitemap.xml", wrap(async (_req, res) => {
+    res.type("application/xml").send(sitemap(await readProducts()));
+  }));
+  // Built files carry a hash in their name, so browsers may keep them for good.
+  app.use("/assets", express.static(path.join(DIST_DIR, "assets"), { immutable: true, maxAge: "1y", fallthrough: false }));
+  app.use(express.static(DIST_DIR, { index: false }));
+  // Every other address is a page: send the app with that page's own title and status.
+  app.use((req, res, next) => {
+    if (req.method !== "GET" || req.path.startsWith("/api/")) return next();
+    wrap(async () => {
+      // Read each time: a new build names new files, and an old page held in memory
+      // would point at ones that are gone and come up blank.
+      const template = await fs.promises.readFile(path.join(DIST_DIR, "index.html"), "utf8");
+      const { status, html } = renderPage(template, req.path, await readProducts());
+      res.status(status).type("html").set("Cache-Control", "no-cache").send(html);
+    })(req, res);
+  });
+}
 
 async function start() {
   if (dbEnabled) {
