@@ -41,7 +41,7 @@ function useOpeningSection() {
 }
 
 function Page({ path }: { path: string }) {
-  if (path === "/" || path === "/index.html") return <Home />;
+  if (path === "/" || /^\/index\.\w+$/.test(path)) return <Home />;
   if (path === "/conveyors") return <Catalogue />;
   if (path === "/privacy") return <Privacy />;
   const machine = /^\/conveyors\/([^/]+)$/.exec(path);

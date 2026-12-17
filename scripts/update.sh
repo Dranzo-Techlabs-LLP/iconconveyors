@@ -7,6 +7,7 @@ APP=${APP:-/home/iconconveyors/iconconveyors}
 WEB=${WEB:-/home/iconconveyors/public_html}
 NAME=${NAME:-iconconveyors}
 URL=${URL:-http://127.0.0.1:4321}
+PUBLIC=${PUBLIC:-https://iconconveyors.com}
 NEW=$(cd "$(dirname "$0")" && pwd)
 
 fail() { echo "STOPPED: $1"; exit 1; }
@@ -72,5 +73,11 @@ for page in / /conveyors /privacy /sitemap.xml; do curl -fsS -m 20 -o /dev/null 
 script=$(curl -fsS "$URL/" | grep -oE '/assets/index-[^"]+\.js' | head -1)
 [ -n "$script" ] && [ -f "$WEB$script" ]
 trap - ERR
+
+# Seen from outside, through Cloudflare and Apache. Those can change what the app is asked for.
+for page in / /conveyors /conveyors/belt-conveyor; do
+  got=$(curl -s -m 20 -o /dev/null -w '%{http_code}' "$PUBLIC$page") || true
+  [ "$got" = 200 ] || echo "WARNING: $PUBLIC$page answers $got, expected 200. Check the site now."
+done
 
 echo "Done. $after products, same as before. Old version kept in $BACKUP"

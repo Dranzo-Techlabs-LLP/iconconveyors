@@ -19,7 +19,8 @@ const FIXED = {
 };
 
 function pageFor(path, products) {
-  if (path === "/" || path === "/index.html") return { home: true };
+  // Apache asks for "/" under its own index names, "/index.php" first.
+  if (path === "/" || /^\/index\.\w+$/.test(path)) return { home: true };
   if (path === "/admin") return { hidden: true };
   if (FIXED[path]) return { ...FIXED[path] };
   const id = /^\/conveyors\/([^/]+)$/.exec(path)?.[1];
